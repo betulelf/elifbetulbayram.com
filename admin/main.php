@@ -1,0 +1,1 @@
+//herkesin göreceği sayfa

@@ -1,0 +1,105 @@
+/* Elif Betül Bayram — private workspace, same silver-glass design language as the public site. */
+:root{--admin-bg:#eef1f5;--admin-ink:#1a232f;--admin-muted:#586475;--admin-line:#d4dae3;--admin-panel:rgba(255,255,255,.73);--admin-accent:#35465c;--admin-halo:#9caecc;--admin-shadow:0 20px 55px rgba(40,56,80,.085);--admin-glass:linear-gradient(145deg,rgba(255,255,255,.93),rgba(229,235,244,.68));--pink:#40546d;--pink2:#35465c;--purple:#536983;--ink:#1a232f;--text:#1a232f;--muted:#586475;--line:#d4dae3;--soft:#edf1f6;--card:#fff;--border:#d4dae3;--panel:rgba(255,255,255,.73)}
+*{box-sizing:border-box}
+body.liquid-admin{margin:0;min-height:100vh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 88% 0,rgba(164,180,204,.24),transparent 49%),radial-gradient(ellipse at 6% 75%,rgba(173,190,217,.17),transparent 44%),var(--admin-bg);color:var(--admin-ink);background-attachment:fixed}
+body.liquid-admin::before{display:none}
+body.liquid-admin button,body.liquid-admin input,body.liquid-admin select,body.liquid-admin textarea{font-family:inherit}
+body.liquid-admin :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #567aa5;outline-offset:3px}
+body.liquid-admin [hidden]{display:none!important}
+/* A stable glass command bar; existing dropdowns and drawer actions remain in place. */
+.liquid-admin :is(.ebb-admin-topbar,.ebb-topbar){width:min(1430px,calc(100% - 48px));min-height:72px;margin:20px auto 24px;padding:11px 15px;gap:15px;border-radius:24px;background:var(--admin-glass);border:1px solid rgba(255,255,255,.98);box-shadow:inset 0 -1px 2px #aab6c32e,0 10px 35px #30435b1a;backdrop-filter:blur(23px) saturate(1.35);color:var(--admin-ink)}
+.liquid-admin :is(.ebb-admin-topbar__dashboard,.ebb-back,.ebb-admin-menu-toggle,.ebb-menu-btn){min-height:45px;border:1px solid #bac7d75e;background:linear-gradient(145deg,#ffffffb0,#dce5ef80);color:var(--admin-ink);border-radius:999px;box-shadow:inset 0 1px 1px #fff}
+.liquid-admin :is(.ebb-admin-topbar__site,.ebb-site-btn){background:linear-gradient(135deg,#465970,#28384d);color:#fff;border:1px solid #3e5269;border-radius:999px;box-shadow:0 6px 16px #33476022}
+.liquid-admin :is(.ebb-admin-topbar__divider,.ebb-sep){background:#aebac970}
+.liquid-admin :is(.ebb-admin-topbar__title,.ebb-topbar-left strong){color:var(--admin-ink);font-weight:650;letter-spacing:-.03em}
+.liquid-admin :is(.ebb-admin-topbar__profile,.ebb-avatar){width:44px;height:44px;flex:0 0 44px;border:1px solid #c4cdd9;box-shadow:0 0 0 3px #ffffff90;border-radius:50%}
+.liquid-admin .admin-monogram{display:grid;place-items:center;font-size:13px;letter-spacing:-.05em;font-weight:750;background:linear-gradient(145deg,#f9fbff,#cad4e1);color:#344358}
+.liquid-admin :is(.ebb-admin-menu-toggle:hover,.ebb-menu-btn:hover,.ebb-admin-topbar__dashboard:hover,.ebb-back:hover){background:#fff;border-color:#a3b4c7;color:#1c2d41}
+.liquid-admin :is(.ebb-admin-drawer,.ebb-side-menu){color:var(--admin-ink);background:linear-gradient(150deg,#f8faff,#e4eaf2);border-left:1px solid #fff;box-shadow:-20px 0 50px #20355126}
+.liquid-admin :is(.ebb-admin-drawer__logo,.ebb-side-head .ebb-logo){font:700 22px/1.2 system-ui,sans-serif;color:#1c2a3b;font-style:normal;letter-spacing:-.055em;white-space:nowrap}
+.liquid-admin :is(.ebb-admin-drawer__logo,.ebb-side-head .ebb-logo)>span{font-weight:400;color:#66768a}
+.liquid-admin :is(.ebb-admin-drawer__head,.ebb-side-head,.ebb-admin-drawer__footer,.ebb-side-foot){border-color:#cbd4df}
+.liquid-admin :is(.ebb-admin-drawer__head small,.ebb-side-head small){color:var(--admin-muted)}
+.liquid-admin :is(.ebb-admin-drawer__nav a,.ebb-side-nav a){color:#253346;font-weight:600;border:1px solid transparent;border-radius:13px}
+.liquid-admin :is(.ebb-admin-drawer__nav a,.ebb-side-nav a) i{color:#536c85}
+.liquid-admin :is(.ebb-admin-drawer__nav a:hover,.ebb-admin-drawer__nav a.is-active,.ebb-side-nav a:hover,.ebb-side-nav a.active){color:#26384e;background:linear-gradient(150deg,#fff,#dbe4ef);border:1px solid #becbdb;box-shadow:inset 0 1px 1px #fff}
+.liquid-admin :is(.ebb-admin-drawer__close,.ebb-side-close){background:#ffffffaa;border:1px solid #cbd3df;color:#26384e}
+.liquid-admin :is(.ebb-admin-drawer__footer a,.ebb-side-foot a){color:#26384e;border-color:#c7d2df;background:#ffffff80}
+.liquid-admin :is(.ebb-admin-drawer__footer a.danger,.ebb-side-foot a.logout){color:#9e343c;border-color:#e1b9bd}
+.liquid-admin :is(.ebb-admin-drawer-overlay,.ebb-menu-overlay){background:#2333475c;backdrop-filter:blur(5px)}
+/* Dashboard as a quiet editorial overview, with meaningful statistics and navigation. */
+.admin-home .admin-dashboard{width:min(1320px,calc(100% - 64px));padding:28px 0 66px}
+.admin-home .dashboard-intro{max-width:none;margin:6px 0 32px;text-align:left}
+.admin-home .dashboard-intro h1{font-size:clamp(36px,4.9vw,60px);font-weight:520;letter-spacing:-.065em;line-height:1.08}
+.admin-home .stats-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:45px}
+.admin-home .stat-card{color:var(--admin-ink);min-width:0;min-height:112px;padding:17px 15px;gap:12px;background:var(--admin-panel);border:1px solid #fff;box-shadow:var(--admin-shadow);border-radius:20px}
+.admin-home .stat-card::after{display:none}
+.admin-home .stat-icon{width:40px;height:40px;flex:0 0 40px;color:#526982;background:#e3eaf3;border:1px solid #fff;border-radius:13px;font-size:17px}
+.admin-home .stat-card strong{font-size:25px;font-weight:650;letter-spacing:-.055em}
+.admin-home .stat-card span{color:var(--admin-muted);font-size:12px;line-height:1.3}
+.admin-home .module-shell{padding:0;border:0;box-shadow:none;background:transparent;backdrop-filter:none}
+.admin-home .section-heading{align-items:end;margin-bottom:19px;text-align:left}
+.admin-home .section-heading h2{font-size:29px;letter-spacing:-.045em;font-weight:620;margin:0 0 6px}
+.admin-home .section-heading p{font-size:13px;color:var(--admin-muted)}
+.admin-home .reset-order{display:inline-flex;align-items:center;gap:8px;border:1px solid #cdd6e1;border-radius:999px;background:var(--admin-glass);color:var(--admin-ink);font-weight:600;box-shadow:inset 0 1px 1px #fff}
+.admin-home .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.admin-home .dash-card{min-width:0;min-height:128px;background:var(--admin-panel);border:1px solid #fff;box-shadow:0 6px 24px #3447630e;border-radius:22px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.admin-home .dash-card:hover{transform:translateY(-3px);border-color:#afbdce;box-shadow:0 14px 32px #34476318}
+.admin-home .card-main{display:flex;flex-direction:row;align-items:center;text-align:left;justify-content:flex-start;gap:15px;height:100%;min-height:128px;padding:19px 39px 19px 18px;color:var(--admin-ink)}
+.admin-home .card-icon{width:48px;height:48px;flex:0 0 48px;margin:0;display:grid;place-items:center;border:1px solid #fff;border-radius:16px;background:linear-gradient(145deg,#f9fbfd,#dce5ef);color:#516980;font-size:21px}
+.admin-home .card-copy{display:grid;min-width:0;gap:4px}
+.admin-home .card-title{font-size:15px;line-height:1.35;font-weight:680;letter-spacing:-.018em;overflow-wrap:anywhere}
+.admin-home .card-main small{margin:0;font-size:12px;line-height:1.4;color:var(--admin-muted)}
+.admin-home .move-btn{top:auto;bottom:9px;transform:none;width:25px;height:25px;border:1px solid #cdd7e2;background:#f3f6fa;color:#53647a;border-radius:9px;font-size:10px}
+.admin-home .move-left{left:auto;right:35px}
+.admin-home .move-right{right:8px}
+.admin-home .move-btn:hover{color:#172536;background:#dbe6f2;border-color:#a7b9cc}
+.admin-home .save-status{color:var(--admin-muted)}
+.admin-home .quick-actions{margin-top:24px}
+.admin-home .quick-card{border:1px solid #d1dbe6;background:var(--admin-glass);color:var(--admin-ink);box-shadow:inset 0 1px 1px #fff;border-radius:18px}
+.admin-home .quick-card>span{width:40px;height:40px;display:grid;place-items:center;font-size:18px;color:#526982}
+.admin-home .quick-card small{color:var(--admin-muted)}
+.admin-home .quick-card:hover{border-color:#a6b6c9}
+.admin-home .logout-card strong{color:#8c3c47}
+/* Comfortable light surfaces in the existing editing modules. Preserve semantic statuses. */
+.liquid-admin:not(.admin-home) :is(.settings-card,.editor-card,.edu-item,.message-card,.card,.panel,.pm-table tbody tr,.bm-table tbody tr){border-color:#d9e1eb;box-shadow:0 8px 28px #3447630d}
+.liquid-admin :is(.settings-card,.editor-card,.edu-item,.message-card){border-radius:20px;background:#ffffffcc}
+.liquid-admin :is(.control,.input,.about-textarea){color:var(--admin-ink);background:#fff;border:1px solid #cfd8e3}
+.liquid-admin :is(.control,.input,.about-textarea):focus{border-color:#667e9b;box-shadow:0 0 0 3px #7893b020;outline:none}
+.liquid-admin :is(.btn-save,.save-btn,.upload-btn,.edu-add){color:#fff;background:linear-gradient(140deg,#465b73,#324358);box-shadow:0 6px 16px #32435821}
+.liquid-admin :is(.device-tabs button.active,.pm-device-tabs button.is-active,.bm-device-tabs button.is-active){background:linear-gradient(135deg,#496078,#35465c)!important;color:#fff!important}
+.liquid-admin :is(.toggle input:checked+.slider,.switch input:checked+.switch-slider){background:linear-gradient(135deg,#5f7690,#425970)}
+.liquid-admin .settings-wrap :is(.card-icon,.social-setting-icon,.social-settings-title>i){background:#e1e9f3;color:#415973}
+.liquid-admin .settings-wrap :is(.toggle-row,.social-setting-row,.upload){background:#edf2f7;border-color:#d8e0ea}
+.liquid-admin .settings-wrap .upload-name{color:var(--admin-muted)!important}
+.liquid-admin .settings-wrap .hint{background:#e6eef7;color:#3c5068;border-color:#b8c9dc}
+.liquid-admin .settings-wrap .action-bar{background:#eef4fbe8;border-color:#c3cfde;box-shadow:0 6px 28px #263a5121}
+.liquid-admin .settings-wrap .icon-btn{background:#fff;border-color:#bbc9db;color:#354c66}
+.liquid-admin .settings-wrap .admin-login-thumb:after{content:none}
+.liquid-admin .settings-wrap .image-preview{background:#e4ebf3;color:var(--admin-muted)}
+.liquid-admin .settings-wrap .admin-login-thumb{background:#e4ebf3}
+.liquid-admin .settings-wrap .notice.ok{color:#137246;background:#e1f5e8}
+.liquid-admin .settings-wrap .notice.err{color:#a42d39;background:#fbe8ea}
+.liquid-admin :is(.pm-modal,.bm-modal,.modal-box,.modal-card,.edu-form-card){border-radius:22px}
+@media(max-width:1250px){.admin-home .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:970px){.admin-home .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ .liquid-admin :is(.ebb-admin-topbar,.ebb-topbar){width:calc(100% - 22px);min-height:62px;margin:11px auto 16px;gap:8px;padding:9px 10px;border-radius:19px}
+ .liquid-admin :is(.ebb-admin-topbar__left,.ebb-admin-topbar__right,.ebb-topbar-left,.ebb-topbar-right){gap:7px;min-width:0}
+ .liquid-admin :is(.ebb-admin-topbar__title,.ebb-topbar-left strong){font-size:14px;line-height:1.3}
+ .liquid-admin :is(.ebb-admin-topbar__dashboard,.ebb-back,.ebb-admin-topbar__site,.ebb-site-btn){width:40px;min-height:40px;padding:0;flex:0 0 40px}
+ .liquid-admin :is(.ebb-admin-topbar__dashboard,.ebb-back,.ebb-admin-topbar__site,.ebb-site-btn)>span{display:none}
+ .liquid-admin :is(.ebb-admin-topbar__profile,.ebb-avatar){width:34px;height:34px;flex-basis:34px}
+ .liquid-admin :is(.ebb-admin-menu-toggle,.ebb-menu-btn){width:40px;height:40px;min-height:40px}
+ .admin-home .admin-dashboard{width:calc(100% - 32px);padding:22px 0 45px}
+ .admin-home .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:32px}
+ .admin-home .stat-card{padding:12px;min-height:95px;gap:8px}
+ .admin-home .stat-icon{width:31px;height:31px;flex-basis:31px;font-size:14px}
+ .admin-home .menu-grid{grid-template-columns:1fr;gap:11px}
+ .admin-home .section-heading{align-items:flex-start}
+ .admin-home .card-main{min-height:99px;padding:14px 70px 14px 15px}
+ .admin-home .dash-card{min-height:99px}
+ .admin-home .quick-actions{grid-template-columns:1fr}
+}
+@media(max-width:400px){.liquid-admin :is(.ebb-admin-topbar__profile,.ebb-avatar){display:none}.admin-home .stat-card{display:grid;gap:6px}.admin-home .stat-card strong{font-size:23px}.admin-home .stat-card span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.liquid-admin *, .liquid-admin *::before,.liquid-admin *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

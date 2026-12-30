@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/login.php
+Disallow: /admin/logout.php
+Disallow: /admin/fotograf_albumu.php
+Disallow: /admin/album_helper.php
+Disallow: /admin/data/
+Disallow: /admin/db.php
+Disallow: /admin/guvenlik.php
+Disallow: /admin/admin.php
+Disallow: /admin/*_islem.php
+Disallow: /admin/*_sil.php
+
+Sitemap: https://elifbetulbayram.com/sitemap.xml

@@ -1,0 +1,8 @@
+<?php
+require_once __DIR__.'/db.php';require_once __DIR__.'/../assets/public.php';
+$id=filter_input(INPUT_GET,'id',FILTER_VALIDATE_INT);
+$p=$id?(rows($db,"SELECT * FROM blog_yazilari WHERE id=? AND durum='yayinda'",[$id])[0]??null):null;
+if(!$p){http_response_code(404);startPage('Yazı bulunamadı','Aradığınız yazı mevcut değil.','blog');?><main id="main" class="shell page-intro"><h1>Yazı bulunamadı.</h1><a class="button" href="elifinblogu.php">Bloga dön</a></main><?php endPage();exit;}
+$title=$p['baslik'];$related=rows($db,"SELECT * FROM blog_yazilari WHERE durum='yayinda' AND kategori=? AND id<>? ORDER BY id DESC LIMIT 3",[$p['kategori']??'',$id]);
+startPage($title,excerpt($p['kisa_aciklama']??$p['icerik']??''),'blog','admin/blog_detay.php?id='.$id);
+?><main class="shell" id="main"><article class="detail" style="margin:auto"><a class="text-link" href="elifinblogu.php">← Blog</a><div class="detail-head"><div class="detail-meta"><span class="chip"><?=h($p['kategori']??'Blog')?></span><?php if(dateLabel($p)):?><span><?=h(dateLabel($p))?></span><?php endif;?></div><h1 class="detail-title"><?=h($title)?></h1><?php if(!empty($p['kisa_aciklama'])):?><p class="lead"><?=h(excerpt($p['kisa_aciklama'],300))?></p><?php endif;?></div><?php gallery(publishedGallery($db,$p,'blog'),$title);?><div class="rich reading"><?=$p['icerik']??''?></div></article><?php if($related):?><hr class="rule"><section class="section"><div class="section-heading"><h2>İlgili yazılar</h2></div><div class="journal-grid"><?php foreach($related as $post)postCard($post);?></div></section><?php endif;?></main><?php endPage();?>

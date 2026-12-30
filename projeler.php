@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__.'/admin/db.php';require_once __DIR__.'/assets/public.php';
+$projects=rows($db,"SELECT * FROM projeler WHERE durum='yayinda' ORDER BY id DESC");
+$categories=array_values(array_unique(array_filter(array_map('projectCategory',$projects))));
+startPage('Portföy','Yazılım, arayüz tasarımı ve yaratıcı çalışmalar.','portfolio','projeler.php');
+?><main class="shell" id="main"><div class="page-intro"><h1>Portföy</h1></div><section data-filter-group class="section" style="padding-top:0"><div class="toolbar"><div class="filters" aria-label="Proje kategorileri"><button class="filter" data-filter="" aria-pressed="true">Tümü</button><?php foreach($categories as $cat):?><button class="filter" data-filter="<?=h($cat)?>" aria-pressed="false"><?=h($cat)?></button><?php endforeach;?></div><input class="search" type="search" data-search placeholder="Proje ara…" aria-label="Proje ara"></div><div class="bento" data-bento-list data-count="<?=count($projects)?>"><?php foreach($projects as $i=>$p)bentoProject($p,$i,count($projects));?><p class="empty" data-empty <?=count($projects)?'hidden':''?>>Aramanıza uygun yayımlanmış proje bulunmuyor.</p></div></section><?php contactBlock();?></main><?php endPage();?>

@@ -1,0 +1,34 @@
+# Database configuration
+/admin/db.php
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Live website data
+/admin/data/
+/admin/images/
+
+# Installation files - pending review
+/kurulum/
+/KURULUM-VE-NOTLAR.txt
+
+# Logs and backups
+*.log
+*.bak
+*.zip
+
+# Editor and system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Private database files
+*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+
+# Private configuration files
+*.env
